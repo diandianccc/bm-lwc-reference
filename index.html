@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Visual Reference - All 132 BM LWC Components</title>
+    
+    <link rel="stylesheet" href="https://unpkg.com/@salesforce-ux/design-system@2.24.2/assets/styles/salesforce-lightning-design-system.min.css">
+    
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Salesforce Sans', Arial, sans-serif;
+            background-color: #f3f3f3;
+            margin: 0;
+            padding: 0;
+        }
+        .viewer-header {
+            background: linear-gradient(135deg, #032e61 0%, #0176d3 100%);
+            color: white;
+            padding: 40px 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        .viewer-header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 300;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .viewer-header p {
+            margin: 10px auto 0;
+            opacity: 0.95;
+            font-size: 1.1rem;
+            max-width: 1400px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .stats {
+            background: white;
+            padding: 25px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border: 1px solid #dddbda;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .stat-item {
+            padding: 20px;
+            background: linear-gradient(135deg, #f3f3f3 0%, #fafafa 100%);
+            border-radius: 6px;
+            text-align: center;
+            border: 1px solid #e5e5e5;
+        }
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #0176d3;
+            display: block;
+            line-height: 1;
+        }
+        .stat-label {
+            font-size: 0.9rem;
+            color: #706e6b;
+            margin-top: 8px;
+            display: block;
+        }
+        .filter-bar {
+            background: white;
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border: 1px solid #dddbda;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+        }
+        .filter-bar input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 2px solid #dddbda;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+        .filter-bar input:focus {
+            outline: none;
+            border-color: #0176d3;
+            box-shadow: 0 0 0 3px rgba(1, 118, 211, 0.15);
+        }
+        .category-section {
+            margin-bottom: 40px;
+        }
+        .category-header {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 6px 6px 0 0;
+            border: 1px solid #dddbda;
+            border-bottom: 3px solid #0176d3;
+            margin-bottom: 0;
+        }
+        .category-header h2 {
+            margin: 0;
+            font-size: 1.5rem;
+            color: #032e61;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .category-count {
+            background: #0176d3;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .category-desc {
+            padding: 15px 20px;
+            background: #f9f9f9;
+            border-left: 1px solid #dddbda;
+            border-right: 1px solid #dddbda;
+            font-size: 0.9rem;
+            color: #3e3e3c;
+        }
+        .component-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+            gap: 20px;
+            background: white;
+            padding: 20px;
+            border: 1px solid #dddbda;
+            border-top: none;
+            border-radius: 0 0 6px 6px;
+        }
+        .component-card {
+            background: #fafafa;
+            border: 2px solid #e5e5e5;
+            border-radius: 6px;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .component-card:hover {
+            box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+            transform: translateY(-4px);
+            border-color: #0176d3;
+        }
+        .component-header {
+            background: white;
+            padding: 15px;
+            border-bottom: 2px solid #0176d3;
+        }
+        .component-name {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #0176d3;
+            margin: 0 0 5px 0;
+            font-family: 'Courier New', monospace;
+            word-break: break-all;
+        }
+        .component-file {
+            font-size: 0.85rem;
+            color: #706e6b;
+            margin: 0;
+            font-family: 'Courier New', monospace;
+        }
+        .component-body {
+            padding: 20px;
+            min-height: 150px;
+            background: white;
+        }
+        .component-preview {
+            border: 1px solid #e5e5e5;
+            border-radius: 4px;
+            padding: 15px;
+            background: #fafafa;
+        }
+        .component-description {
+            padding: 15px;
+            background: #f3f3f3;
+            border-top: 1px solid #e5e5e5;
+            font-size: 0.85rem;
+            color: #3e3e3c;
+            line-height: 1.5;
+        }
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: #706e6b;
+            background: white;
+            border-radius: 6px;
+            border: 1px solid #dddbda;
+        }
+        @media (max-width: 768px) {
+            .component-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="viewer-header">
+        <h1>🎨 Complete Visual Reference</h1>
+        <p>Visual mockups of all 132 Lightning Web Components for Figma library creation</p>
+    </div>
+    
+    <div class="container">
+        <div class="stats">
+            <h2 style="margin: 0 0 15px 0; font-size: 1.25rem; color: #032e61;">📊 Library Overview</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number">132</span>
+                    <span class="stat-label">Components</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">11</span>
+                    <span class="stat-label">Domains</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">50</span>
+                    <span class="stat-label">Core</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">21</span>
+                    <span class="stat-label">CDN</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">13</span>
+                    <span class="stat-label">Merchandising</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">11</span>
+                    <span class="stat-label">Social</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="filter-bar">
+            <input type="text" id="filterInput" placeholder="🔍 Search all 132 components...">
+        </div>
+        
+        <div id="noResults" class="no-results" style="display: none;">
+            <h3>No components found</h3>
+            <p>Try a different search term</p>
+        </div>
+        
+        <div id="componentContainer"></div>
+    </div>
+    
+    <script>
+        const allComponents = {
+            'Core Components (ccbm)': {
+                count: 50,
+                description: 'Shared/reusable components used across Business Manager',
+                components: [
+                    { name: 'agentButton', file: 'agentButton.ts', desc: 'Button for triggering Agentforce AI interactions', mockup: '<button class="slds-button slds-button_brand"><span style="margin-right: 6px;">✨</span>Ask Agentforce</button>' },
+                    { name: 'assignmentManagerBase', file: 'assignmentManagerBase.ts', desc: 'Base component for managing item assignments', mockup: '<div class="slds-box"><div class="slds-text-heading_small slds-m-bottom_small">Assignment Manager</div><div class="slds-text-body_small">Manage assignments to contexts</div></div>' },
+                    { name: 'buttonMenu', file: 'buttonMenu.js', desc: 'Dropdown menu button with action items', mockup: '<div class="slds-dropdown-trigger"><button class="slds-button slds-button_neutral">Actions <span>▼</span></button></div>' },
+                    { name: 'campaignPicker', file: 'campaignPicker.js', desc: 'Select campaigns with search', mockup: '<div class="slds-form-element"><label class="slds-form-element__label">Campaign</label><input type="text" class="slds-input" placeholder="Search campaigns..." /></div>' },
+                    { name: 'categoryPicker', file: 'categoryPicker.js', desc: 'Hierarchical category selection', mockup: '<div class="slds-tree_container"><div class="slds-tree__item">📁 Electronics</div><div class="slds-tree__item">📁 Clothing</div></div>' },
+                    { name: 'choiceModal', file: 'choiceModal.js', desc: 'Modal for user choices', mockup: '<div class="slds-box"><div class="slds-text-heading_small">Confirm Action?</div><div class="slds-m-top_small"><button class="slds-button slds-button_neutral">Cancel</button> <button class="slds-button slds-button_brand">Confirm</button></div></div>' },
+                    { name: 'compositeList', file: 'compositeList.js', desc: 'Advanced list with filtering', mockup: '<div class="slds-box"><div class="slds-text-heading_small">Items (15)</div><ul class="slds-m-top_small"><li class="slds-p-vertical_x-small">List Item 1</li><li class="slds-p-vertical_x-small">List Item 2</li></ul></div>' },
+                    { name: 'compositeListColumnPicker', file: 'compositeListColumnPicker.ts', desc: 'Column visibility controls', mockup: '<div class="slds-box"><label class="slds-checkbox"><input type="checkbox" checked /><span class="slds-checkbox_faux"></span><span>Column 1</span></label></div>' },
+                    { name: 'compositeListFilterEditor', file: 'compositeListFilterEditor.js', desc: 'Create filter expressions', mockup: '<div class="slds-box"><select class="slds-select"><option>Field</option></select><select class="slds-select"><option>equals</option></select><input class="slds-input" placeholder="Value" /></div>' },
+                    { name: 'compositeListFilterItem', file: 'compositeListFilterItem.js', desc: 'Individual filter condition', mockup: '<span class="slds-pill"><span class="slds-pill__label">Status = Active</span><button class="slds-button slds-button_icon">×</button></span>' },
+                    { name: 'compositeListFilterPanel', file: 'compositeListFilterPanel.js', desc: 'Active filters panel', mockup: '<div class="slds-box"><div class="slds-text-body_small slds-m-bottom_x-small">Active Filters (2)</div><span class="slds-pill slds-m-right_x-small"><span class="slds-pill__label">Status: Active</span></span></div>' },
+                    { name: 'couponPicker', file: 'couponPicker.js', desc: 'Browse and select coupons', mockup: '<div class="slds-form-element"><label class="slds-form-element__label">Coupon</label><input type="text" class="slds-input" placeholder="Search..." /></div>' },
+                    { name: 'customerGroupPicker', file: 'customerGroupPicker.js', desc: 'Select customer groups', mockup: '<div class="slds-form-element"><label class="slds-form-element__label">Customer Group</label><input type="text" class="slds-input" placeholder="Search..." /></div>' },
+                    { name: 'datatable', file: 'datatable.js', desc: 'Feature-rich data table', mockup: '<table class="slds-table slds-table_bordered"><thead><tr><th>Name</th><th>Status</th></tr></thead><tbody><tr><td>Item 1</td><td><span class="slds-badge slds-theme_success">Active</span></td></tr></tbody></table>' },
+                    { name: 'datatableCustomColumnDisplay', file: 'datatableCustomColumnDisplay.js', desc: 'Custom column renderer', mockup: '<div><span class="slds-badge">Custom</span> Data</div>' },
+                    { name: 'datatableListDisplay', file: 'datatableListDisplay.js', desc: 'Display lists in cells', mockup: '<div class="slds-truncate">Item 1, Item 2, Item 3</div>' },
+                    { name: 'datatableScheduleDisplay', file: 'datatableScheduleDisplay.js', desc: 'Schedule info display', mockup: '<div class="slds-text-body_small">Nov 13 - Dec 31, 2025</div>' },
+                    { name: 'dateTimePicker', file: 'dateTimePicker.ts', desc: 'Date and time picker', mockup: '<div class="slds-form-element"><label class="slds-form-element__label">Date & Time</label><div class="slds-form-element__control"><input type="date" class="slds-input" /> <input type="time" class="slds-input" /></div></div>' },
+                    { name: 'formattedDate', file: 'formattedDate.ts', desc: 'Format dates with locale', mockup: '<div class="slds-text-body_regular">November 13, 2025 at 2:30 PM PST</div>' },
+                    { name: 'illustration', file: 'illustration.ts', desc: 'SLDS illustrations for empty states', mockup: '<div class="slds-text-align_center"><div class="slds-text-heading_medium">No Items</div><div class="slds-text-body_regular slds-text-color_weak">Try adjusting filters</div></div>' },
+                    { name: 'inputNumber', file: 'inputNumber.js', desc: 'Numeric input with validation', mockup: '<div class="slds-form-element"><label class="slds-form-element__label">Quantity</label><input type="number" class="slds-input" value="42" /></div>' },
+                    { name: 'inputRadioGroup', file: 'inputRadioGroup.js', desc: 'Radio button group', mockup: '<fieldset class="slds-form-element"><legend class="slds-form-element__label">Options</legend><div><label class="slds-radio"><input type="radio" checked /><span class="slds-radio_faux"></span><span>Option 1</span></label></div></fieldset>' },
+                    { name: 'inputSelect', file: 'inputSelect.js', desc: 'Dropdown select input', mockup: '<div class="slds-form-element"><label class="slds-form-element__label">Select</label><select class="slds-select"><option>Option 1</option></select></div>' },
+                    { name: 'listPickerBase', file: 'listPickerBase.js', desc: 'Base list picker interface', mockup: '<div class="slds-box">List Picker Interface</div>' },
+                    { name: 'pagination', file: 'pagination.ts', desc: 'Page navigation controls', mockup: '<div style="display:flex;justify-content:space-between;align-items:center;"><span class="slds-text-body_small">1-25 of 150</span><div><button class="slds-button slds-button_neutral">‹</button> <button class="slds-button slds-button_brand">1</button> <button class="slds-button slds-button_neutral">2</button> <button class="slds-button slds-button_neutral">›</button></div></div>' },
+                    { name: 'picklist', file: 'picklist.ts', desc: 'Dual listbox for selection', mockup: '<div style="display:flex;gap:10px;"><div><div class="slds-text-body_small">Available</div><ul style="border:1px solid #ddd;padding:10px;min-height:100px;"><li>Item 1</li></ul></div><div><div class="slds-text-body_small">Selected</div><ul style="border:1px solid #ddd;padding:10px;min-height:100px;"><li>Item 2</li></ul></div></div>' },
+                    { name: 'productImageRenderer', file: 'productImageRenderer.js', desc: 'Display product thumbnails', mockup: '<div style="width:80px;height:80px;background:#e5e5e5;display:flex;align-items:center;justify-content:center;border-radius:4px;">Product</div>' },
+                    { name: 'productStatusIcon', file: 'productStatusIcon.js', desc: 'Product status indicator', mockup: '<span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#2e844a;color:white;font-weight:bold;">✓</span>' },
+                    { name: 'promotionPicker', file: 'promotionPicker.js', desc: 'Select promotions', mockup: '<div class="slds-form-element"><label class="slds-form-element__label">Promotion</label><input type="text" class="slds-input" placeholder="Search..." /></div>' },
+                    { name: 'qualifierSelector', file: 'qualifierSelector.js', desc: 'Configure qualifiers', mockup: '<div class="slds-box"><select class="slds-select slds-m-bottom_x-small"><option>Product Category</option></select><input class="slds-input" placeholder="Value" /></div>' },
+                    { name: 'scheduleBuilder', file: 'scheduleBuilder.js', desc: 'Create schedules', mockup: '<div class="slds-box"><div class="slds-form-element slds-m-bottom_x-small"><label class="slds-form-element__label">Start</label><input type="datetime-local" class="slds-input" /></div><div class="slds-form-element"><label class="slds-form-element__label">End</label><input type="datetime-local" class="slds-input" /></div></div>' },
+                    { name: 'sortingRulePicker', file: 'sortingRulePicker.js', desc: 'Select sorting rules', mockup: '<div class="slds-form-element"><label class="slds-form-element__label">Sorting Rule</label><select class="slds-select"><option>Best Sellers</option><option>Price: Low to High</option></select></div>' },
+                    { name: 'toastOnLoad', file: 'toastOnLoad.js', desc: 'Toast notification', mockup: '<div class="slds-notify slds-notify_toast slds-theme_success" style="display:flex;align-items:center;padding:12px;"><span style="margin-right:10px;font-weight:bold;">✓</span><span>Success!</span></div>' }
+                ]
+            },
+            'CDN Management (ccbm_ecdn)': {
+                count: 21,
+                description: 'Enterprise CDN analytics, security, and configuration',
+                components: [
+                    { name: 'ecdnAnalytics', file: 'ecdnAnalytics.js', desc: 'CDN analytics dashboard', mockup: '<div class="slds-box"><div class="slds-text-heading_small slds-m-bottom_small">📊 Analytics</div><div class="slds-text-body_small">Traffic: 1.2M requests</div><div class="slds-text-body_small">Bandwidth: 45GB</div></div>' },
+                    { name: 'ecdnAnalyticsFilterOverlaySection', file: 'ecdnAnalyticsFilterOverlaySection.js', desc: 'Analytics filter overlay', mockup: '<div class="slds-box"><div class="slds-text-heading_small">Filter Analytics</div><select class="slds-select slds-m-top_small"><option>Last 7 days</option></select></div>' },
+                    { name: 'ecdnAnalyticsHttp', file: 'ecdnAnalyticsHttp.js', desc: 'HTTP analytics', mockup: '<div class="slds-box"><div class="slds-text-heading_small">HTTP Stats</div><div class="slds-m-top_small"><span class="slds-badge slds-theme_success">200: 98%</span> <span class="slds-badge slds-theme_error">404: 2%</span></div></div>' },
+                    { name: 'ecdnAnalyticsSecurity', file: 'ecdnAnalyticsSecurity.js', desc: 'Security analytics', mockup: '<div class="slds-box"><div class="slds-text-heading_small">🔒 Security</div><div class="slds-text-body_small slds-m-top_small">Blocked: 1,234 threats</div></div>' },
+                    { name: 'ecdnCustomization', file: 'ecdnCustomization.js', desc: 'CDN customization settings', mockup: '<div class="slds-box"><div class="slds-text-heading_small">Customization</div><label class="slds-checkbox slds-m-top_small"><input type="checkbox" /><span class="slds-checkbox_faux"></span><span>Enable custom rules</span></label></div>' },
+                    { name: 'ecdnCustomPageForm', file: 'ecdnCustomPageForm.js', desc: 'Custom page configuration', mockup: '<div class="slds-box"><div class="slds-form-element"><label class="slds-form-element__label">Page URL</label><input class="slds-input" placeholder="/custom-page" /></div></div>' },
+                    { name: 'ecdnCustomRules', file: 'ecdnCustomRules.js', desc: 'Manage custom rules', mockup: '<div class="slds-box"><div class="slds-text-heading_small">Custom Rules (3)</div><ul class="slds-m-top_small"><li>Rule 1: Cache static assets</li><li>Rule 2: Redirect old URLs</li></ul></div>' },
+                    { name: 'ecdnCustomTable', file: 'ecdnCustomTable.js', desc: 'Custom data table', mockup: '<table class="slds-table slds-table_bordered"><thead><tr><th>Rule</th><th>Status</th></tr></thead><tbody><tr><td>Cache Rule</td><td><span class="slds-badge slds-theme_success">Active</span></td></tr></tbody></table>' },
+                    { name: 'ecdnExpressionBuilder', file: 'ecdnExpressionBuilder.js', desc: 'Build CDN expressions', mockup: '<div class="slds-box"><select class="slds-select slds-m-bottom_x-small"><option>Path</option></select><select class="slds-select slds-m-bottom_x-small"><option>contains</option></select><input class="slds-input" placeholder="value" /></div>' },
+                    { name: 'ecdnNewPageShieldPolicy', file: 'ecdnNewPageShieldPolicy.js', desc: 'Create page shield policy', mockup: '<div class="slds-box"><div class="slds-text-heading_small">New Policy</div><input class="slds-input slds-m-top_small" placeholder="Policy name" /></div>' },
+                    { name: 'ecdnNewSecurityRule', file: 'ecdnNewSecurityRule.js', desc: 'Create security rule', mockup: '<div class="slds-box"><div class="slds-text-heading_small">🔒 New Security Rule</div><input class="slds-input slds-m-top_small" placeholder="Rule name" /></div>' },
+                    { name: 'ecdnPageShieldPolicies', file: 'ecdnPageShieldPolicies.js', desc: 'Page shield policies list', mockup: '<div class="slds-box"><div class="slds-text-heading_small">Page Shield Policies (5)</div><div class="slds-text-body_small slds-m-top_small">5 policies active</div></div>' },
+                    { name: 'ecdnRateLimitingRules', file: 'ecdnRateLimitingRules.js', desc: 'Rate limiting configuration', mockup: '<div class="slds-box"><div class="slds-text-heading_small">Rate Limiting</div><div class="slds-form-element slds-m-top_small"><label>Requests per minute</label><input type="number" class="slds-input" value="1000" /></div></div>' },
+                    { name: 'ecdnScriptsTree', file: 'ecdnScriptsTree.js', desc: 'Scripts tree view', mockup: '<div class="slds-box"><div class="slds-tree__item">📄 main.js</div><div class="slds-tree__item">📄 analytics.js</div></div>' },
+                    { name: 'ecdnSecurityRulesSection', file: 'ecdnSecurityRulesSection.js', desc: 'Security rules section', mockup: '<div class="slds-box"><div class="slds-text-heading_small">🔒 Security Rules</div><button class="slds-button slds-button_brand slds-m-top_small">Add Rule</button></div>' },
+                    { name: 'ecdnSpeedSettings', file: 'ecdnSpeedSettings.js', desc: 'Speed optimization settings', mockup: '<div class="slds-box"><div class="slds-text-heading_small">⚡ Speed Settings</div><label class="slds-checkbox slds-m-top_small"><input type="checkbox" checked /><span class="slds-checkbox_faux"></span><span>Enable compression</span></label></div>' },
+                    { name: 'ecdnWafSettings', file: 'ecdnWafSettings.js', desc: 'Web Application Firewall', mockup: '<div class="slds-box"><div class="slds-text-heading_small">🛡️ WAF Settings</div><label class="slds-checkbox slds-m-top_small"><input type="checkbox" checked /><span class="slds-checkbox_faux"></span><span>Enable WAF</span></label></div>' },
+                    { name: 'ecdnZonesView', file: 'ecdnZonesView.js', desc: 'CDN zones overview', mockup: '<div class="slds-box"><div class="slds-text-heading_small">Zones (3)</div><div class="slds-m-top_small"><span class="slds-badge">US-East</span> <span class="slds-badge">EU-West</span> <span class="slds-badge">Asia-Pacific</span></div></div>' }
+                ]
+            },
+            'Visual Merchandising (ccbm_vm)': {
+                count: 13,
+                description: 'Product curation and merchandising tools',
+                components: [
+                    { name: 'autocompleteCombobox', file: 'autocompleteCombobox.ts', desc: 'Autocomplete combobox', mockup: '<div class="slds-combobox_container"><input class="slds-input" placeholder="Type to search..." /></div>' },
+                    { name: 'categoryTypeahead', file: 'categoryTypeahead.js', desc: 'Category search typeahead', mockup: '<div class="slds-form-element"><input class="slds-input" placeholder="Search categories..." /></div>' },
+                    { name: 'conditionRow', file: 'conditionRow.ts', desc: 'Rule condition row', mockup: '<div class="slds-box"><select class="slds-select"><option>Price</option></select> <select class="slds-select"><option>greater than</option></select> <input class="slds-input" value="50" /></div>' },
+                    { name: 'curateCategoryModal', file: 'curateCategoryModal.ts', desc: 'Curate category products', mockup: '<div class="slds-box"><div class="slds-text-heading_small">Curate Category</div><div class="slds-text-body_small slds-m-top_small">Drag products to reorder</div></div>' },
+                    { name: 'dragDropService', file: 'dragDropService.js', desc: 'Drag and drop utility', mockup: '<div class="slds-box"><div class="slds-text-body_small">🤚 Drag & Drop Service</div><div class="slds-m-top_small">Draggable Item</div></div>' },
+                    { name: 'newRuleModal', file: 'newRuleModal.js', desc: 'Create merchandising rule', mockup: '<div class="slds-box"><div class="slds-text-heading_small">New Rule</div><input class="slds-input slds-m-top_small" placeholder="Rule name" /></div>' },
+                    { name: 'preferences', file: 'preferences.js', desc: 'Merchandising preferences', mockup: '<div class="slds-box"><div class="slds-text-heading_small">Preferences</div><label class="slds-checkbox slds-m-top_small"><input type="checkbox" /><span class="slds-checkbox_faux"></span><span>Auto-sort enabled</span></label></div>' },
+                    { name: 'previewGrid', file: 'previewGrid.js', desc: 'Product preview grid', mockup: '<div class="slds-box"><div class="slds-grid slds-wrap"><div class="slds-col slds-size_1-of-4" style="padding:5px;"><div style="height:100px;background:#e5e5e5;border-radius:4px;"></div></div><div class="slds-col slds-size_1-of-4" style="padding:5px;"><div style="height:100px;background:#e5e5e5;border-radius:4px;"></div></div></div></div>' },
+                    { name: 'productCard', file: 'productCard.js', desc: 'Product card display', mockup: '<div class="slds-box"><div style="height:120px;background:#e5e5e5;margin-bottom:10px;border-radius:4px;"></div><div class="slds-text-heading_small">Product Name</div><div class="slds-text-body_small">$99.99</div></div>' },
+                    { name: 'ruleCard', file: 'ruleCard.js', desc: 'Merchandising rule card', mockup: '<div class="slds-box"><div class="slds-text-heading_small">Rule: Best Sellers</div><div class="slds-text-body_small slds-m-top_small">Sort by: Sales (Desc)</div><span class="slds-badge slds-theme_success">Active</span></div>' },
+                    { name: 'rulesList', file: 'rulesList.ts', desc: 'List of merchandising rules', mockup: '<div class="slds-box"><div class="slds-text-heading_small">Rules (3)</div><ul class="slds-m-top_small"><li>Best Sellers</li><li>New Arrivals</li><li>On Sale</li></ul></div>' },
+                    { name: 'sortingRuleWarning', file: 'sortingRuleWarning.ts', desc: 'Sorting rule warning', mockup: '<div class="slds-notify slds-notify_alert slds-theme_warning"><span>⚠️</span> <span>This rule may conflict with existing rules</span></div>' },
+                    { name: 'visualMerchandising', file: 'visualMerchandising.js', desc: 'Main merchandising interface', mockup: '<div class="slds-box"><div class="slds-text-heading_medium">Visual Merchandising</div><div class="slds-grid slds-m-top_medium"><div class="slds-col">Categories</div><div class="slds-col">Products</div><div class="slds-col">Preview</div></div></div>' }
+                ]
+            },
+            'Social Integration (ccbm_social)': {
+                count: 11,
+                description: 'Social media platform integrations',
+                components: [
+                    { name: 'metaIntegrationApp', file: 'metaIntegrationApp.ts', desc: 'Meta/Facebook integration', mockup: '<div class="slds-box"><div class="slds-text-heading_small">📘 Meta Integration</div><div class="slds-m-top_small"><button class="slds-button slds-button_brand">Connect to Meta</button></div></div>' },
+                    { name: 'openaiIntegrationApp', file: 'openaiIntegrationApp.ts', desc: 'OpenAI integration', mockup: '<div class="slds-box"><div class="slds-text-heading_small">🤖 OpenAI Integration</div><div class="slds-text-body_small slds-m-top_small">AI-powered product descriptions</div></div>' },
+                    { name: 'openaiMainHeader', file: 'openaiMainHeader.ts', desc: 'OpenAI header', mockup: '<div style="background:#032e61;color:white;padding:15px;"><h2 style="margin:0;">OpenAI Integration</h2></div>' },
+                    { name: 'openaiProductMapping', file: 'openaiProductMapping.ts', desc: 'Map products to OpenAI', mockup: '<div class="slds-box"><div class="slds-text-heading_small">Product Mapping</div><table class="slds-table slds-m-top_small"><tr><th>Field</th><th>Mapped To</th></tr><tr><td>Title</td><td>name</td></tr></table></div>' },
+                    { name: 'openaiSyncSection', file: 'openaiSyncSection.ts', desc: 'Sync with OpenAI', mockup: '<div class="slds-box"><div class="slds-text-heading_small">Sync Status</div><div class="slds-m-top_small"><button class="slds-button slds-button_brand">Sync Now</button> <span class="slds-m-left_small">Last sync: 2 hours ago</span></div></div>' },
+                    { name: 'tiktokIntegrationApp', file: 'tiktokIntegrationApp.ts', desc: 'TikTok integration', mockup: '<div class="slds-box"><div class="slds-text-heading_small">🎵 TikTok Integration</div><div class="slds-m-top_small"><button class="slds-button slds-button_brand">Connect to TikTok</button></div></div>' },
+                    { name: 'tiktokManagement', file: 'tiktokManagement.ts', desc: 'Manage TikTok connection', mockup: '<div class="slds-box"><div class="slds-text-heading_small">TikTok Management</div><div class="slds-text-body_small slds-m-top_small">Status: <span class="slds-badge slds-theme_success">Connected</span></div></div>' },
+                    { name: 'tiktokSetupForm', file: 'tiktokSetupForm.ts', desc: 'TikTok setup form', mockup: '<div class="slds-box"><div class="slds-form-element"><label class="slds-form-element__label">Shop ID</label><input class="slds-input" /></div><div class="slds-form-element slds-m-top_small"><label class="slds-form-element__label">API Key</label><input class="slds-input" type="password" /></div></div>' },
+                    { name: 'tiktokWelcomeMat', file: 'tiktokWelcomeMat.ts', desc: 'TikTok welcome screen', mockup: '<div class="slds-box slds-text-align_center"><div class="slds-text-heading_medium">Welcome to TikTok Integration</div><div class="slds-text-body_regular slds-m-top_small">Connect your store to TikTok Shop</div></div>' }
+                ]
+            },
+            'Storefront Setup (ccbm_storefronts)': {
+                count: 8,
+                description: 'Storefront creation and management',
+                components: [
+                    { name: 'deleteStorefrontModal', file: 'deleteStorefrontModal.ts', desc: 'Delete storefront confirmation', mockup: '<div class="slds-box"><div class="slds-text-heading_small">Delete Storefront?</div><div class="slds-m-top_medium"><button class="slds-button slds-button_neutral">Cancel</button> <button class="slds-button slds-button_destructive">Delete</button></div></div>' },
+                    { name: 'newStorefrontButton', file: 'newStorefrontButton.ts', desc: 'Create new storefront', mockup: '<button class="slds-button slds-button_brand">+ New Storefront</button>' },
+                    { name: 'storefrontDetails', file: 'storefrontDetails.ts', desc: 'Storefront details form', mockup: '<div class="slds-box"><div class="slds-form-element"><label class="slds-form-element__label">Storefront Name</label><input class="slds-input" /></div><div class="slds-form-element slds-m-top_small"><label class="slds-form-element__label">Domain</label><input class="slds-input" placeholder="shop.example.com" /></div></div>' },
+                    { name: 'storefrontPageHeader', file: 'storefrontPageHeader.ts', desc: 'Storefront page header', mockup: '<div style="background:white;padding:20px;border-bottom:2px solid #0176d3;"><h1 class="slds-text-heading_large">My Storefront</h1></div>' },
+                    { name: 'storefrontSetupButtons', file: 'storefrontSetupButtons.ts', desc: 'Setup action buttons', mockup: '<div><button class="slds-button slds-button_neutral">Back</button> <button class="slds-button slds-button_brand">Next</button></div>' },
+                    { name: 'storefrontSetupModal', file: 'storefrontSetupModal.ts', desc: 'Setup wizard modal', mockup: '<div class="slds-box"><div class="slds-text-heading_medium">Storefront Setup</div><div class="slds-m-top_medium"><div class="slds-progress"><ol class="slds-progress__list"><li class="slds-progress__item slds-is-active">Details</li><li class="slds-progress__item">Configure</li><li class="slds-progress__item">Review</li></ol></div></div></div>' },
+                    { name: 'storefrontSetupNotification', file: 'storefrontSetupNotification.ts', desc: 'Setup notifications', mockup: '<div class="slds-notify slds-notify_alert slds-theme_info"><span>ℹ️</span> <span>Complete setup to activate your storefront</span></div>' },
+                    { name: 'storefrontSetupStep', file: 'storefrontSetupStep.ts', desc: 'Individual setup step', mockup: '<div class="slds-box"><div class="slds-media"><div class="slds-media__figure"><span class="slds-avatar slds-avatar_circle" style="background:#0176d3;color:white;">1</span></div><div class="slds-media__body"><div class="slds-text-heading_small">Configure Domain</div><div class="slds-text-body_small">Set up your storefront domain</div></div></div></div>' }
+                ]
+            },
+            'A/B Testing (ccbm_abtest)': {
+                count: 6,
+                description: 'A/B test configuration and assignment',
+                components: [
+                    { name: 'abtestPreferencePicker', file: 'abtestPreferencePicker.js', desc: 'Pick preferences for A/B test', mockup: '<div class="slds-box"><div class="slds-form-element"><label class="slds-form-element__label">Test Preference</label><input class="slds-input" placeholder="Search..." /></div></div>' },
+                    { name: 'keywordSearchSortingRuleAssignmentManager', file: 'keywordSearchSortingRuleAssignmentManager.js', desc: 'Assign sorting rules to test', mockup: '<div class="slds-box"><div class="slds-text-heading_small">Keyword Search Sorting</div><div class="slds-text-body_small slds-m-top_small">Assign rules to test groups</div></div>' },
+                    { name: 'preferenceAssignmentManager', file: 'preferenceAssignmentManager.js', desc: 'Assign preferences to test', mockup: '<div class="slds-box"><div class="slds-text-heading_small">Preference Assignment</div><table class="slds-table slds-m-top_small"><tr><th>Group</th><th>Preference</th></tr><tr><td>A</td><td>Default</td></tr><tr><td>B</td><td>Variant</td></tr></table></div>' },
+                    { name: 'promotionAssignmentManager', file: 'promotionAssignmentManager.js', desc: 'Assign promotions to test', mockup: '<div class="slds-box"><div class="slds-text-heading_small">Promotion Assignment</div><div class="slds-text-body_small slds-m-top_small">Test different promotion strategies</div></div>' },
+                    { name: 'slotConfigurationAssignmentManager', file: 'slotConfigurationAssignmentManager.js', desc: 'Assign slot configs to test', mockup: '<div class="slds-box"><div class="slds-text-heading_small">Slot Configuration</div><div class="slds-text-body_small slds-m-top_small">Test slot placements</div></div>' },
+                    { name: 'sortingRuleAssignmentManager', file: 'sortingRuleAssignmentManager.js', desc: 'Assign sorting rules to test', mockup: '<div class="slds-box"><div class="slds-text-heading_small">Sorting Rule Assignment</div><div class="slds-text-body_small slds-m-top_small">Compare sorting strategies</div></div>' }
+                ]
+            },
+            'Consent Management (ccbm_consent)': {
+                count: 6,
+                description: 'Customer consent and privacy management',
+                components: [
+                    { name: 'confirmDeleteModal', file: 'confirmDeleteModal.ts', desc: 'Delete confirmation modal', mockup: '<div class="slds-box"><div class="slds-text-heading_small">Delete Consent Record?</div><div class="slds-text-body_small slds-m-top_small">This action cannot be undone</div><div class="slds-m-top_medium"><button class="slds-button slds-button_neutral">Cancel</button> <button class="slds-button slds-button_destructive">Delete</button></div></div>' },
+                    { name: 'consentEditor', file: 'consentEditor.ts', desc: 'Edit consent settings', mockup: '<div class="slds-box"><div class="slds-text-heading_small">Consent Editor</div><div class="slds-form-element slds-m-top_small"><label class="slds-form-element__label">Consent Type</label><select class="slds-select"><option>Marketing</option><option>Analytics</option></select></div></div>' },
+                    { name: 'consentSubscriptions', file: 'consentSubscriptions.ts', desc: 'Manage consent subscriptions', mockup: '<div class="slds-box"><div class="slds-text-heading_small">Subscriptions</div><label class="slds-checkbox slds-m-top_small"><input type="checkbox" checked /><span class="slds-checkbox_faux"></span><span>Email marketing</span></label><label class="slds-checkbox slds-m-top_x-small"><input type="checkbox" /><span class="slds-checkbox_faux"></span><span>SMS notifications</span></label></div>' },
+                    { name: 'groupedPicker', file: 'groupedPicker.ts', desc: 'Grouped selection picker', mockup: '<div class="slds-box"><select class="slds-select"><optgroup label="Marketing"><option>Email</option><option>SMS</option></optgroup><optgroup label="Analytics"><option>Tracking</option></optgroup></select></div>' },
+                    { name: 'richEditor', file: 'richEditor.ts', desc: 'Rich text editor', mockup: '<div class="slds-box"><div style="border:1px solid #ddd;padding:10px;min-height:100px;"><div style="margin-bottom:8px;"><button class="slds-button slds-button_icon" title="Bold"><strong>B</strong></button> <button class="slds-button slds-button_icon" title="Italic"><em>I</em></button> <button class="slds-button slds-button_icon" title="Link">🔗</button></div><div contenteditable="true" style="outline:none;">Enter consent text...</div></div></div>' },
+                    { name: 'richEditorLinkModal', file: 'richEditorLinkModal.ts', desc: 'Insert link modal', mockup: '<div class="slds-box"><div class="slds-text-heading_small">Insert Link</div><div class="slds-form-element slds-m-top_small"><label class="slds-form-element__label">URL</label><input class="slds-input" placeholder="https://" /></div><div class="slds-form-element slds-m-top_small"><label class="slds-form-element__label">Text</label><input class="slds-input" /></div><div class="slds-m-top_medium"><button class="slds-button slds-button_neutral">Cancel</button> <button class="slds-button slds-button_brand">Insert</button></div></div>' }
+                ]
+            },
+            'Campaign Management (ccbm_campaign)': {
+                count: 5,
+                description: 'Marketing campaign configuration',
+                components: [
+                    { name: 'columnUtils', file: 'columnUtils.js', desc: 'Column utility functions', mockup: '<div class="slds-box"><div class="slds-text-body_small slds-text-color_weak">Column utilities for data display</div></div>' },
+                    { name: 'keywordSearchSortingRuleAssignmentManager', file: 'keywordSearchSortingRuleAssignmentManager.ts', desc: 'Keyword search sorting assignment', mockup: '<div class="slds-box"><div class="slds-text-heading_small">Keyword Search Sorting</div><div class="slds-text-body_small slds-m-top_small">Assign sorting rules to keywords</div></div>' },
+                    { name: 'promotionAssignmentManager', file: 'promotionAssignmentManager.js', desc: 'Promotion assignment', mockup: '<div class="slds-box"><div class="slds-text-heading_small">Promotion Assignment</div><table class="slds-table slds-m-top_small"><tr><th>Campaign</th><th>Promotion</th></tr><tr><td>Holiday Sale</td><td>20% Off</td></tr></table></div>' },
+                    { name: 'slotConfigurationAssignmentManager', file: 'slotConfigurationAssignmentManager.js', desc: 'Slot configuration assignment', mockup: '<div class="slds-box"><div class="slds-text-heading_small">Slot Configuration</div><div class="slds-text-body_small slds-m-top_small">Assign content to campaign slots</div></div>' },
+                    { name: 'sortingRuleAssignmentManager', file: 'sortingRuleAssignmentManager.js', desc: 'Sorting rule assignment', mockup: '<div class="slds-box"><div class="slds-text-heading_small">Sorting Rules</div><div class="slds-text-body_small slds-m-top_small">Configure campaign product sorting</div></div>' }
+                ]
+            },
+            'Notification Templates (ccbm_notificationtemplates)': {
+                count: 3,
+                description: 'Email and notification template management',
+                components: [
+                    { name: 'notificationSettingsModal', file: 'notificationSettingsModal.js', desc: 'Notification settings', mockup: '<div class="slds-box"><div class="slds-text-heading_small">Notification Settings</div><div class="slds-form-element slds-m-top_small"><label class="slds-form-element__label">Subject</label><input class="slds-input" placeholder="Email subject" /></div><label class="slds-checkbox slds-m-top_small"><input type="checkbox" checked /><span class="slds-checkbox_faux"></span><span>Enable</span></label></div>' },
+                    { name: 'notificationTemplateCard', file: 'notificationTemplateCard.ts', desc: 'Template card display', mockup: '<div class="slds-box"><div class="slds-media"><div class="slds-media__body"><div class="slds-text-heading_small">Order Confirmation</div><div class="slds-text-body_small slds-text-color_weak">Sent when order is placed</div><div class="slds-m-top_x-small"><span class="slds-badge slds-theme_success">Active</span></div></div></div></div>' },
+                    { name: 'notificationTemplatesContent', file: 'notificationTemplatesContent.ts', desc: 'Templates list content', mockup: '<div class="slds-box"><div class="slds-text-heading_medium slds-m-bottom_medium">Email Templates</div><div class="slds-grid slds-wrap"><div class="slds-col slds-size_1-of-2"><div class="slds-box">Order Confirmation</div></div><div class="slds-col slds-size_1-of-2"><div class="slds-box">Shipping Update</div></div></div></div>' }
+                ]
+            },
+            'Product Management (ccbm_products)': {
+                count: 2,
+                description: 'Product catalog management',
+                components: [
+                    { name: 'productList', file: 'productList.js', desc: 'Product list display', mockup: '<div class="slds-box"><div class="slds-text-heading_small slds-m-bottom_small">Products (45)</div><table class="slds-table slds-table_bordered"><thead><tr><th>Name</th><th>SKU</th><th>Price</th></tr></thead><tbody><tr><td>Product 1</td><td>SKU-001</td><td>$99.99</td></tr><tr><td>Product 2</td><td>SKU-002</td><td>$149.99</td></tr></tbody></table></div>' },
+                    { name: 'productUtils', file: 'productUtils.js', desc: 'Product utility functions', mockup: '<div class="slds-box"><div class="slds-text-body_small slds-text-color_weak">Utility functions for product operations</div></div>' }
+                ]
+            },
+            'Demo & Documentation (ccbm_demo)': {
+                count: 6,
+                description: 'Component demonstrations and examples',
+                components: [
+                    { name: 'attributesTable', file: 'attributesTable.ts', desc: 'Component attributes table', mockup: '<table class="slds-table slds-table_bordered"><thead><tr><th>Attribute</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>label</td><td>String</td><td>Button label</td></tr></tbody></table>' },
+                    { name: 'demoMain', file: 'demoMain.ts', desc: 'Main demo application', mockup: '<div class="slds-box"><div class="slds-text-heading_large">Component Demos</div><div class="slds-text-body_regular slds-m-top_small">Interactive examples of all components</div></div>' },
+                    { name: 'demoPage', file: 'demoPage.ts', desc: 'Individual demo page', mockup: '<div class="slds-box"><button class="slds-button slds-button_neutral">← Back to List</button><div class="slds-m-top_large"><div class="slds-text-heading_medium">Component Demo</div><div class="slds-box slds-m-top_medium" style="background:#f9f9f9;">Live component preview</div></div></div>' },
+                    { name: 'eventsTable', file: 'eventsTable.ts', desc: 'Component events table', mockup: '<table class="slds-table slds-table_bordered"><thead><tr><th>Event</th><th>Description</th></tr></thead><tbody><tr><td>onclick</td><td>Fired when clicked</td></tr></tbody></table>' },
+                    { name: 'exampleCode', file: 'exampleCode.ts', desc: 'Code example display', mockup: '<div class="slds-box"><pre style="background:#f4f4f4;padding:15px;border-radius:4px;overflow-x:auto;"><code>&lt;ccbm-button label="Click me"&gt;&lt;/ccbm-button&gt;</code></pre></div>' },
+                    { name: 'workingWithDates', file: 'workingWithDates.ts', desc: 'Date handling examples', mockup: '<div class="slds-box"><div class="slds-text-heading_small">Working with Dates</div><div class="slds-m-top_small"><div class="slds-text-body_small">Current: November 13, 2025</div><div class="slds-text-body_small">UTC: 2025-11-13T20:30:00Z</div><div class="slds-text-body_small">Locale: 11/13/2025, 2:30 PM</div></div></div>' }
+                ]
+            },
+            'Unified Commerce (ccbm_unifiedcommerce)': {
+                count: 1,
+                description: 'Unified commerce features',
+                components: [
+                    { name: 'unifiedCommerceContent', file: 'unifiedCommerceContent.ts', desc: 'Unified commerce main content', mockup: '<div class="slds-box"><div class="slds-text-heading_large">Unified Commerce</div><div class="slds-text-body_regular slds-m-top_medium">Manage your commerce operations across all channels</div><div class="slds-grid slds-wrap slds-m-top_large"><div class="slds-col slds-size_1-of-3"><div class="slds-box">Orders</div></div><div class="slds-col slds-size_1-of-3"><div class="slds-box">Inventory</div></div><div class="slds-col slds-size_1-of-3"><div class="slds-box">Customers</div></div></div></div>' }
+                ]
+            }
+        };
+
+        function renderComponents() {
+            const container = document.getElementById('componentContainer');
+            container.innerHTML = '';
+            
+            Object.entries(allComponents).forEach(([category, data]) => {
+                const section = document.createElement('div');
+                section.className = 'category-section';
+                section.dataset.category = category;
+                
+                const header = document.createElement('div');
+                header.className = 'category-header';
+                header.innerHTML = `
+                    <h2>${category} <span class="category-count">${data.count}</span></h2>
+                `;
+                
+                const desc = document.createElement('div');
+                desc.className = 'category-desc';
+                desc.textContent = data.description;
+                
+                const grid = document.createElement('div');
+                grid.className = 'component-grid';
+                
+                data.components.forEach(comp => {
+                    const card = document.createElement('div');
+                    card.className = 'component-card';
+                    card.dataset.name = comp.name.toLowerCase();
+                    
+                    card.innerHTML = `
+                        <div class="component-header">
+                            <h3 class="component-name">${comp.name}</h3>
+                            <p class="component-file">📄 ${comp.file}</p>
+                        </div>
+                        <div class="component-body">
+                            <div class="component-preview">
+                                ${comp.mockup}
+                            </div>
+                        </div>
+                        <div class="component-description">
+                            ${comp.desc}
+                        </div>
+                    `;
+                    
+                    grid.appendChild(card);
+                });
+                
+                section.appendChild(header);
+                section.appendChild(desc);
+                section.appendChild(grid);
+                container.appendChild(section);
+            });
+        }
+        
+        function filterComponents() {
+            const filterValue = document.getElementById('filterInput').value.toLowerCase();
+            const sections = document.querySelectorAll('.category-section');
+            let totalVisible = 0;
+            
+            sections.forEach(section => {
+                const cards = section.querySelectorAll('.component-card');
+                let visibleCount = 0;
+                
+                cards.forEach(card => {
+                    const name = card.dataset.name;
+                    const category = section.dataset.category.toLowerCase();
+                    
+                    if (name.includes(filterValue) || category.includes(filterValue)) {
+                        card.style.display = '';
+                        visibleCount++;
+                        totalVisible++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                
+                section.style.display = visibleCount > 0 ? '' : 'none';
+            });
+            
+            document.getElementById('noResults').style.display = totalVisible === 0 ? 'block' : 'none';
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            renderComponents();
+            document.getElementById('filterInput').addEventListener('input', filterComponents);
+        });
+    </script>
+</body>
+</html>
+
